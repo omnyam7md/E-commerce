@@ -1,0 +1,33 @@
+<section class="px-20 py-10">
+<app-section-header [title]="'All Categories'"/>
+
+   <!-- All Categories -->
+@if (categoriesServices.loading()) {
+           
+    <app-loading-spinner/>
+    }
+    @else {
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-2">
+        @for (cat of categoriesServices.allCategories(); track $index) {
+
+        <div class="p-4 bg-white cursor-pointer"    (click)="goToCategory(cat._id)"
+>
+            
+            <div class="main-card-hover">
+                <div class="h-full border-2 border-gray-200 border-opacity-60 rounded-lg overflow-hidden">
+                <img class="lg:h-60 md:h-20 w-full object-contain object-center" [src]="cat.image" [alt]="cat.name">
+
+                <div class="p-4">
+                    <h2 class="tracking-widest text-xs title-font font-medium text-gray-400 mb-1"> Category</h2>
+                    <h3 class="title-font text-lg font-medium text-gray-900 mb-3 line-clamp-1">{{cat.name}}</h3>
+                </div>
+                </div>
+            </div>
+
+
+        </div>
+} 
+            </div>  
+        }  
+    
+</section>

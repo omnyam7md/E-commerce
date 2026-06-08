@@ -1,0 +1,15 @@
+{
+    "home":"home",
+    "products":"products",
+    "Cart":"Cart",
+    "categories":"categories",
+    "brands":"brands",
+    "My Orders":"My Orders",
+    "signOut":"signOut",
+    "Guest":"Guest",
+    "Register":"Register",
+    "Login":"Login",
+    "Forget your password":"Forget your password"
+
+
+}

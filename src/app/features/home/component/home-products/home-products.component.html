@@ -1,0 +1,27 @@
+<section class="px-10 py-10">
+
+    <app-section-header [title]="'Common products'"/>
+
+<!-- search products -->
+<div class="my-10">
+    <input type="search" class="main-input shadow-2xl" placeholder="search by name or id.." [(ngModel)]="searchText"/>
+</div>
+
+
+   <!-- All products -->
+@if (productsService.loading()) {
+            
+            <app-loading-spinner/>        
+    }
+    @else {
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-2">
+        @for (prod of productsService.allproducts() |filterItems:searchText:'title'|  paginate: { itemsPerPage: limit, currentPage: page, totalItems:productsService.totalProducts()}; track prod._id) {
+        <app-card-products 
+        [prod]="prod"/>
+} 
+            </div>  
+        }  
+     <div class="flex items-center justify-center my-20">
+    <pagination-controls (pageChange)="pageChanged($event)" ></pagination-controls>
+ </div>
+</section> 

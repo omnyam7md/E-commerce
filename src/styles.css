@@ -1,1 +1,79 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+
+
+@import "flowbite/dist/flowbite.css";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@import './style/toastre.css';
+
+/* :root {
+  --bg-color: #ffffff;
+  --text-color: #111827;
+  --card-color: #f9fafb;
+  --border-color: #e5e7eb;
+}
+
+.dark {
+  --bg-color: #0f172a;
+  --text-color: #f1f5f9;
+  --card-color: #1e293b;
+  --border-color: #334155;
+} */
+
+
+
+body {
+    background-image: var(--bg-image);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+@layer components {
+  .btn-main {
+    @apply bg-green-500 px-5 py-2 rounded-2xl text-white hover:bg-green-800 transition-colors duration-500;
+  }
+   .btn-wish {
+    @apply bg-white  border-2 border-red-600  px-5 py-2 rounded-2xl text-red-500 hover:bg-red-600 hover:text-white transition-colors duration-300;
+  }
+  .active-link{
+    @apply bg-gray-700 text-white rounded px-2 py-2 
+  }
+  .text-rating{
+        @apply text-yellow-400  
+
+  }
+ .shadow-main{
+  @apply border;
+  border-color: var(--border-color);
+}
+
+   .main-card-hover{
+    @apply hover:shadow-gray-600 rounded-lg duration-300 hover:border-gray-600 border-transparent border-2
+  } 
+
+.main-input{
+  @apply text-sm rounded-lg block w-full px-2.5 py-2 shadow-lg;
+  background-color: var(--card-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+  .main-lable{
+    @apply block mb-2.5 text-sm font-medium text-green-600
+  }
+
+
+}
+
+

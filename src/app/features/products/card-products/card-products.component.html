@@ -1,0 +1,47 @@
+<div class="bg-white border-2 hover:shadow-main rounded-lg relative hover:border-gray-600 border-transparent hover:border-2 group duration-300 overflow-hidden transition">
+            <div class="h-full border-2 border-gray-200 border-opacity-60  rounded-lg  overflow-hidden">
+                <a [routerLink]="['/details', prod._id, prod.slug]">
+                    <img class="lg:h-60 md:h-20 w-full object-contain object-center" [src]="prod.imageCover" [alt]="prod.title">
+                </a>
+
+                <div class="p-4">
+                    <h2 class="tracking-widest text-xs title-font font-medium text-gray-400 mb-1"> Category</h2>
+                    <h2 class="title-font text-lg font-medium text-gray-900 mb-3 line-clamp-1">{{prod.title}}</h2>
+                    <p class="leading-relaxed mb-3 line-clamp-2 h-[3.25rem]">{{prod.description}}</p>
+                </div>
+
+                <div class="flex flex-center justify-between gap-2 mr-3 ml-3 items-center">
+                <button (click)="addToCart(prod._id)" class="btn-main w-3/4 text-center my-2 flex justify-center items-center mb-2  " [disabled]="isLoading()">
+                    @if(isLoading()){
+                        Adding....
+                        <i class="fas fa-spinner fa-spin mx-2"></i>
+                    }
+                    @else
+                {
+                    Add to cart
+                }
+            </button>
+                
+<button
+  class="btn-wish w-1/4 text-center my-2 flex justify-center items-center mb-2"
+  (click)="wishlistService.toggleWishlist(prod._id)"
+>
+  <i class="fa-heart"
+     [class.far]="!wishlistService.isInWishlist(prod._id)"
+     [class.fas]="wishlistService.isInWishlist(prod._id)"
+     [class.text-red-500]="wishlistService.isInWishlist(prod._id)">
+  </i>
+</button>
+            </div>
+
+                <div class="flex flex-center justify-between mb-2 p-2">
+                    <span class="text-black font-bold inline-flex items-center leading-none text-sm">Price {{prod.price}} $ </span>
+                    <span class=" font-bold inline-flex items-center leading-none text-rating mr-3">{{ prod.ratingsAverage}}<i class="far fa-star"></i></span>
+                    
+
+
+                </div>
+            </div>
+
+
+        </div>

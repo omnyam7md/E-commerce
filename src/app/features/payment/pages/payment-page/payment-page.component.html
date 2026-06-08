@@ -1,0 +1,51 @@
+<section class="min-h-screen flex items-center justify-center bg-gray-50">
+
+  <div class="w-full max-w-lg bg-white p-6 rounded-xl shadow">
+
+    <h2 class="text-2xl font-bold mb-6 text-center text-green-800">
+      Online Payment
+    </h2>
+
+    <form [formGroup]="userInfoForm" (ngSubmit)="sendUserInfo()" class="space-y-4">
+
+      <input type="text"
+        formControlName="details"
+        placeholder="Details"
+        class="w-full p-3 border rounded-lg"
+      />
+
+      <input type="tel"
+        formControlName="phone"
+        placeholder="Phone"
+        class="w-full p-3 border rounded-lg"
+      />
+
+      <input type="text"
+        formControlName="city"
+        placeholder="City"
+        class="w-full p-3 border rounded-lg"
+      />
+
+
+      <button
+        type="button"
+        (click)="payCashOrder()"
+        class="w-full bg-green-800 text-white py-3 rounded-lg hover:bg-green-500">
+
+        Cash On Delivery
+
+      </button>
+      <button
+        type="button"
+        (click)="payOnlineOrder()"
+        class="w-full bg-green-800 text-white py-3 rounded-lg hover:bg-green-500">
+
+        Pay Online
+
+      </button>
+
+    </form>
+
+  </div>
+
+</section>

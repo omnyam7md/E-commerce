@@ -1,0 +1,26 @@
+@if (isGuest()) {
+
+<div
+  class="bg-yellow-100 border border-yellow-400 text-yellow-800
+         rounded-xl p-4 mx-3 mt-4 shadow">
+
+  <h2 class="font-bold text-lg mb-2">
+    Welcome Guest 👋
+  </h2>
+
+  <p class="text-sm leading-6 mb-4">
+    You are browsing as a guest.
+    Login or create an account to enjoy full features.
+  </p>
+
+  <button
+    (click)="goToLogin()"
+    class="btn-main w-full">
+    Register Now
+  </button>
+
+</div>
+
+<app-categories-page />
+
+}

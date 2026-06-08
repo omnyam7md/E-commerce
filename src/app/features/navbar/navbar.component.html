@@ -1,0 +1,128 @@
+<nav class="block w-full py-2  text-white bg-white shadow-md rounded-md lg:px-8 lg:py-3 fixed">
+  <div class="container flex flex-wrap items-center justify-between mx-auto text-slate-800">
+    <a routerLink="/home" class="mr-4 block cursor-pointer py-1.5 text-base text-slate-800 font-semibold">
+      <img src="./images/freshcart-logo.svg" alt="logo app" routerLink="/home">
+    </a>
+
+
+         <!-- Burger Button for small screens -->
+    <button (click)="toggleMenu()" class="lg:hidden text-gray-800 focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+           viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+
+    <!-- Navigation Links -->
+    <div [class.hidden]="!menuOpen" class="w-full lg:w-auto lg:flex lg:items-center hidden lg:block">
+      <ul class="flex flex-col gap-2 mt-2 mb-4 lg:mb-0 lg:mt-0 lg:flex-row lg:items-center lg:gap-6">
+        @if (token()) {
+        <li
+          class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a routerLink="/home" routerLinkActive="active-link" class="flex items-center" [queryParamsHandling]="'merge'">
+            Home
+          </a>
+        </li>
+        <li
+          class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a routerLink="/products" routerLinkActive="active-link" class="flex items-center">
+            products
+          </a>
+        </li>
+        <li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a routerLink="/cart" routerLinkActive="active-link" class="relative flex items-center">
+            Cart
+  <div class="absolute -top-2 -right-2 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
+{{ cartService.totalItems() }} </div>
+
+            
+            </a>
+          </li>
+
+         <li
+          class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a routerLink="/categories" routerLinkActive="active-link" class="flex items-center">
+            categories
+          </a>
+        </li>
+        <li
+          class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a routerLink="/brands" routerLinkActive="active-link" class="flex items-center">
+            brands
+          </a>
+        </li>
+        <li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+
+          <a routerLink="/wishlist"
+   routerLinkActive="active-link"
+   class="relative flex items-center">
+
+   ❤️
+
+  @if (wishlistService.totalItems() > 0) {
+    <div class="absolute -top-2 -right-2 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
+      {{ wishlistService.totalItems() }}
+    </div>
+  }
+
+</a>
+<li class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+
+<a routerLink="/allorders"
+   routerLinkActive="active-link"
+   class="relative flex items-center">
+
+  My Orders
+
+
+
+</a>
+</li>
+<!-- <li>
+  <button (click)="toggleTheme()" class="text-2xl mx-2">
+  {{ isDark ? '🌙' : '☀️' }}
+</button>
+
+
+
+</li> -->
+        <li
+          class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a (click)='logout()' routerLinkActive="active-link" class="flex items-center">
+            signOut
+          </a>
+        </li>
+      } 
+       
+      
+      @else {
+        <li
+          class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a routerLink="/guest" routerLinkActive="active-link" class="flex items-center">
+            Guest
+          </a>
+        </li>
+        <li
+          class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a routerLink="/auth/register" routerLinkActive="active-link" class="flex items-center">
+            Register
+          </a>
+        </li>
+        <li
+          class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a routerLink="/auth/login" routerLinkActive="active-link" class="flex items-center">
+            Login
+          </a>
+        </li>
+         <li
+          class="flex items-center p-1 text-sm gap-x-2 text-slate-600">
+          <a routerLink="/auth/forget-password" routerLinkActive="active-link" class="flex items-center">
+            Forget your password
+          </a>
+        </li>
+      }
+      </ul>
+    </div>
+    
+  </div>
+</nav>
